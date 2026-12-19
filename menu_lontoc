@@ -1,0 +1,174 @@
+user_name = input("what's your name? ")
+#own program
+
+def run_program(title, code):
+    print("\n" + "-" * 40)
+    print(f"PROGRAM: {title}")
+    print("-" * 40)
+    print("CODE:")
+    print(code)
+    print("-" * 40)
+    print("OUTPUT:")
+    try:
+        exec(code, {})
+    except SyntaxError as error:
+        print(f"[Syntax Error] {error.msg} (line {error.lineno})")
+    except Exception as error:
+        print(f"[Runtime Error] {type(error).__name__}: {error}")
+    print("-" * 40)
+    input("\nPress Enter to go back...")
+
+def run_own_program():
+    print("\n" + "=" * 40)
+    print("RUN YOUR OWN PROGRAM")
+    print("=" * 40)
+
+    print("Enter your code below.")
+    print("Type END when finished.")
+
+    lines = []
+
+    while True:
+        line = input()
+        if line.upper() == "END":
+            break
+        lines.append(line)
+
+    code = "\n".join(lines)
+
+    run_program("Your Own Program", code)
+
+#sub topics or menus
+def show_submenu(topic_name, overview, programs):
+    while True:
+        print("\n" + "=" * 40)
+        print(topic_name.upper())
+        print("=" * 40)
+        print("[0] Topic Overview")
+        for number, (title, _, _) in enumerate(programs, start=1):
+            print(f"[{number}] {title}")
+        print("[B] Back to Main Menu")
+
+        choice = input("\nEnter your choice: ").strip().upper()
+
+        if choice == "B":
+            return
+        elif choice == "0":
+            print(f"\nOVERVIEW: {overview}")
+            input("\nPress Enter to go back...")
+        elif choice.isdigit() and 1 <= int(choice) <= len(programs):
+            title, explanation, code = programs[int(choice) - 1]
+            print(f"\nEXPLANATION: {explanation}")
+            run_program(title, code)
+        else:
+            print("Invalid choice. Please try again.")
+#main structure(menu)
+def show_main_menu():
+    print("=" * 40)
+    print("Welcome!", user_name)
+    print("PYTHON FUNDAMENTALS - MAIN MENU")
+    print("=" * 40)
+    print("[1] Print Statements")
+    print("[2] Variables")
+    print("[3] Operators")
+    print("[4] Conditionals")
+    print("[5] Loops")
+    print("[6] Lists")
+    print("[7] Functions")
+    print("[8] Run Your Own Program")
+    print("[0] Exit")
+
+#dictionary for topics
+TOPICS = {
+    "1": ("Print Statements",
+          "The print() function displays information on the screen. It is the main tool for seeing what your program is doing.",
+          [
+        ("Hello World",
+         "print() displays text on the screen. Text needs quotes; numbers do not.",
+         'print("Hello, World!")\nprint("Numbers need no quotes:", 2024)'),
+        ("Changing sep and end",
+         "sep sets what goes between items (default is a space). end sets what goes at the end of the line (default is a newline).",
+         'print("Python", "is", "fun", sep="-")\nprint("Loading", end="...")\nprint("complete!")'),
+    ]),
+        "2": ("Variables",
+          "A variable is a named container that stores a value. Python figures out the type automatically: str (text), int (whole numbers), float (decimals), and bool (True or False).",
+          [
+        ("Creating variables",
+         "A variable stores a value under a name. type() tells you what kind of value it holds.",
+         'name = "Juan"\nage = 20\nprint(name, type(name))\nprint(age, type(age))'),
+        ("Type conversion",
+         "int() and str() convert between types. input() always returns text, so convert it before doing math.",
+         'number = int("42")\nprint(number + 8)\nprint(str(100) + " pesos")'),
+    ]),
+        "3": ("Operators",
+          "Operators perform actions on values. Python has arithmetic, comparison, logical, assignment, and membership operators.",
+          [
+        ("Arithmetic",
+         "+, -, * and / do the usual math. // drops the decimals, % gives the remainder.",
+         'a = 17\nb = 5\nprint("a + b =", a + b)\nprint("a // b =", a // b)\nprint("a % b =", a % b)'),
+        ("Logical",
+         "'and' is True only when both sides are True. 'not' flips True and False.",
+         'age = 20\nhas_id = True\nprint(age >= 18 and has_id)\nprint(not has_id)'),
+    ]),
+        "4": ("Conditionals",
+          "Conditionals let a program make decisions. Code runs only when a condition is True. Python uses if, elif, and else, and indentation shows which lines belong to each block.",
+          [
+        ("if / else",
+         "if runs its block when the condition is True. Otherwise, the else block runs.",
+         'age = 18\nif age >= 18:\n    print("Old enough to vote.")\nelse:\n    print("Too young to vote.")'),
+        ("Leap year checker",
+         "A year is a leap year if it divides by 4, except century years, which must divide by 400.",
+         'year = 2024\nif (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n    print(year, "is a leap year")\nelse:\n    print(year, "is not a leap year")'),
+    ]),
+        "5": ("Loops",
+          "A for loop repeats a known number of times or once for each item in a collection. A while loop repeats as long as its condition stays True.",
+          [
+        ("for with range()",
+         "range(1, 6) counts from 1 to 5. The loop body runs once for each number.",
+         'for i in range(1, 6):\n    print(i, end=" ")\nprint()'),
+        ("while countdown",
+         "A while loop checks its condition before each repetition. The count goes down by 1 each time, so the loop eventually stops.",
+         'count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint("Liftoff!")'),
+    ]),
+        "6": ("Lists",
+          "A list stores many values in one variable, in order. Lists use square brackets and can be changed after they are created. Indexes start at 0.",
+          [
+        ("Indexing and slicing",
+         "list[0] is the first item and list[-1] is the last. list[start:stop] gives a new list, up to but not including stop.",
+         'colors = ["red", "green", "blue", "yellow"]\nprint(colors[0])\nprint(colors[1:3])\nprint(colors[-1])'),
+        ("List comprehensions",
+         "A list comprehension builds a new list in one line. This one squares each number from 1 to 5.",
+         'squares = [n ** 2 for n in range(1, 6)]\nprint(squares)'),
+    ]),
+        "7": ("Functions",
+          "A function is a reusable block of code with a name. Define it once with def, then call it as many times as you like. Functions can take inputs and send back a result.",
+          [
+        ("Defining functions",
+         "def creates a function. Nothing happens until you call it by writing its name followed by parentheses.",
+         'def greet(name):\n    print("Hello,", name)\n\ngreet("Ana")\ngreet("Ben")'),
+        ("Recursion",
+         "A recursive function calls itself. It needs a base case that stops the repeating, otherwise it never ends.",
+         'def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))'),
+    ]),
+
+}
+
+#the processor of menu
+def main():
+    while True:
+        show_main_menu()
+        choice = input("\nEnter your choice: ").strip()
+
+        if choice == "0":
+            print("Goodbye!", user_name)
+            break
+        elif choice in TOPICS:
+            name, overview, programs = TOPICS[choice]
+            show_submenu(name, overview, programs)
+        elif choice == "8":
+            run_own_program()
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
